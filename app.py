@@ -159,7 +159,8 @@ if uploaded is not None:
                     row, 8
                 ).number_format = "hh:mm"
 
-                sheet.cell(row, 9).value = trip
+                sheet.cell(row, 9).value = trip / 1440
+                sheet.cell(row, 9).number_format = "[hh]:mm"
 
                 sheet.cell(row, 10).value = (
                     trip_with_boarding
