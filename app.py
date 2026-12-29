@@ -69,13 +69,13 @@ if uploaded is not None:
     sheet = workbook.active
     records = []
 
-    for row in range(13, sheet.max_row + 1):
+    for row in range(1, sheet.max_row + 1):
 
         origin = sheet.cell(row, 5).value
         destination = sheet.cell(row, 6).value
         start = sheet.cell(row, 7).value
 
-        if origin and destination and start is not None:
+        if origin and destination and parse_time(start) is not None:
 
             records.append({
                 "Строка Excel": row,
